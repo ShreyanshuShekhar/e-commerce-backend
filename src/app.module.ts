@@ -1,9 +1,20 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
 import { createObserveModule } from '@nestjs/observe';
+import { z } from 'zod';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { HealthModule } from './health/health.module.js';
+import { PostgresModule } from './postgres/postgres.module.js';
+import { PrismaModule } from './prisma/prisma.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
+
+const envSchema = z.object({
+  DATABASE_URL: z.string().min(1),
+  DATABASE_URL_UNPOOLED: z.string().min(1).optional(),
+  PORT: z.coerce.number().default(3000),
+});
 
 @Module({
   imports: [
@@ -14,7 +25,16 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appKey: process.env.OBSERVE_APP_KEY ?? 'YOUR_APP_KEY',
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'e-commerce',
+      http: { ignore: ['/health', '/ready'] },
     }),
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: ['.env.local', '.env'],
+      validationSchema: envSchema,
+    }),
+    PrismaModule,
+    PostgresModule,
+    HealthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
