@@ -1,5 +1,9 @@
 # AGENTS.md
 
+## Learning mode
+
+This project is for learning. Explain; do not write the solution into the repo unless the owner explicitly asks you to change the code. Point at files, docs, and commands they can run themselves. See `.cursor/rules/learning-mode.mdc`.
+
 ## NestJS
 
 This app's version of NestJS is likely newer than what you know. https://docs.nestjs.com/llms.txt indexes its documentation, with a markdown page per chapter.

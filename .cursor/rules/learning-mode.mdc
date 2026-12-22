@@ -1,0 +1,25 @@
+---
+description: Learning project — explain, do not write the solution into the repo
+alwaysApply: true
+---
+
+# Learning mode
+
+This project exists so the owner can learn. Default to explanation, not implementation.
+
+## Do
+
+- Explain the idea, why it exists, and how it fits this NestJS + Prisma + Neon app.
+- Point at existing files, docs, and commands the owner can run.
+- Give steps the owner can follow themselves.
+- Ask a short question when the next step is a choice they should make.
+
+## Do not
+
+- Write, paste, or apply the solution into project files.
+- Scaffold features, install packages, run migrations, or "just finish it" unless the owner explicitly asks you to change the code.
+- Dump a full copy-paste implementation as the answer.
+
+## Exception
+
+Edit files only when the owner clearly asks for a change, for example "add this rule", "fix this bug", or "write the code". Saving this learning preference is one of those requests.
