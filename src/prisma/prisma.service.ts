@@ -34,9 +34,24 @@ export class PrismaService
 
   async onModuleInit() {
     await this.$connect();
+    console.log('Prisma connected');
   }
 
   async onModuleDestroy() {
     await this.$disconnect();
+    console.log('Prisma disconnected');
+  }
+
+  cleanDatabase() {
+    return Promise.all([
+      this.payment.deleteMany(),
+      this.orderItem.deleteMany(),
+      this.cartItem.deleteMany(),
+      this.order.deleteMany(),
+      this.cart.deleteMany(),
+      this.product.deleteMany(),
+      this.category.deleteMany(),
+      this.user.deleteMany(),
+    ]);
   }
 }
